@@ -134,17 +134,15 @@ body.entered .text-scrim { opacity: 1; }
 @media (max-width: 1150px) {
     .aylin {
         --aylin-opacity: .3;
-        left: -4vw;
-        height: min(48vh, 100vw);
-        bottom: 47vh;
+        left: 50%;
+        top: 5vh;
+        bottom: auto;
+        height: 62vh;
+        transform: translateX(-51%); /* üz tam ortaya düşür */
     }
 
-    .ali {
-        --ali-opacity: .3;
-        right: -4vw;
-        height: min(48vh, 100vw);
-        bottom: 13vh;
-    }
+    /* Mobil variantda yalnız Aylin görünür */
+    .ali { display: none; }
 }
 
 #meadow {
