@@ -58,7 +58,7 @@
     background: transparent;
     border: 1px solid var(--gold);
     color: var(--gold);
-    font-family: Georgia, serif;
+    font-family: var(--font);
     font-size: 0.95rem;
     letter-spacing: 0.25em;
     text-transform: uppercase;

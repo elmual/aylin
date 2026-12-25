@@ -47,7 +47,7 @@
     background: rgba(10,10,20,0.85);
     border: 1px solid rgba(201,169,110,0.35);
     color: var(--gold);
-    font-family: Georgia, serif;
+    font-family: var(--font);
     font-size: 0.8rem;
     padding: 0.5rem 0.8rem;
     border-radius: 50px;
@@ -86,7 +86,7 @@
     border-radius: 50px;
     border: 1px solid;
     cursor: pointer;
-    font-family: Georgia, serif;
+    font-family: var(--font);
     font-size: 0.9rem;
     display: flex;
     align-items: center;

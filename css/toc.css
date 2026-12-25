@@ -1,0 +1,97 @@
+/* ---- Mündəricat ---- */
+.chapter { scroll-margin-top: 1.5rem; }
+
+#tocBtn {
+    position: fixed;
+    top: 1rem;
+    right: 1.5rem;
+    z-index: 200;
+    display: none;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid rgba(201,169,110,0.35);
+    border-radius: 50px;
+    background: rgba(10,10,20,0.85);
+    color: var(--gold);
+    font-family: var(--font);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+body.entered #tocBtn { display: block; }
+#tocBtn:hover { border-color: var(--gold); }
+
+#toc {
+    width: min(420px, 100%);
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin-left: auto;
+    border: 0;
+    border-left: 1px solid rgba(201,169,110,0.3);
+    background: #0d0c16;
+    color-scheme: dark;
+    scrollbar-color: rgba(201,169,110,0.4) transparent;
+    color: var(--text);
+}
+
+#toc::backdrop { background: rgba(5,5,12,0.65); }
+
+.toc-inner { padding: 1.2rem 1.2rem 2rem; }
+
+.toc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+}
+
+.toc-head h2 {
+    color: var(--gold-light);
+    font-size: 1.4rem;
+    font-style: italic;
+    font-weight: 400;
+}
+
+#tocList { list-style: none; }
+
+#tocList li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid rgba(201,169,110,0.12);
+}
+
+#tocList a {
+    flex: 1;
+    padding: 0.75rem 0.4rem;
+    color: var(--text);
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+#tocList a:hover,
+#tocList .current a { color: var(--gold-light); }
+
+#tocClose,
+.toc-listen {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--gold);
+    font-size: 1.05rem;
+    cursor: pointer;
+}
+
+#tocClose:hover,
+.toc-listen:hover { background: rgba(201,169,110,0.15); }
+
+#toc :focus-visible,
+#tocBtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Telefonda fəsil adı yuxarıdakı düymələrin altında qalmasın */
+@media (max-width: 600px) {
+    .chapter { scroll-margin-top: 4.5rem; }
+}

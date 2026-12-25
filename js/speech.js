@@ -62,12 +62,20 @@ function splitText(text, max = 200) {
     return chunks;
 }
 
-function readStory(attempt = 0) {
+// Oxunacaq mətn: başdan və ya verilmiş fəsildən povestin sonuna qədər
+function storyText(chapterId) {
+    const parts = [...document.getElementById('storyContent').children];
+    const start = chapterId ? parts.findIndex(part => part.id === chapterId) : 0;
+    const text  = parts.slice(Math.max(0, start)).map(part => part.innerText).join('\n');
+    return start > 0 ? text : document.getElementById('storyTitle').innerText + '.\n' + text;
+}
+
+function readStory(chapterId = null, attempt = 0) {
     const voices = getStoryVoices();
     if (!voices.length) {
         // Chrome səsləri gec yükləyə bilər — qısa müddət gözlə
         if (hasTTS && speechSynthesis.getVoices().length === 0 && attempt < 10) {
-            setTimeout(() => readStory(attempt + 1), 300);
+            setTimeout(() => readStory(chapterId, attempt + 1), 300);
             return;
         }
         showVoiceMsg('Bu brauzerdə Azərbaycan və ya Türk səsi tapılmadı. Povesti dinləmək üçün səhifəni Microsoft Edge ilə açın.');
@@ -77,10 +85,7 @@ function readStory(attempt = 0) {
     fillVoices();
     const selected = document.getElementById('voiceSelect').value;
     const voice    = voices.find(v => v.voiceURI === selected) || voices[0];
-    const chunks   = splitText(
-        document.getElementById('storyTitle').innerText + '.\n' +
-        document.getElementById('storyContent').innerText
-    );
+    const chunks   = splitText(storyText(chapterId));
 
     const id = ++readId;
     speechSynthesis.cancel();
