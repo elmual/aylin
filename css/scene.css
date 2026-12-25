@@ -1,0 +1,197 @@
+/* ---- Stars ---- */
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--d) ease-in-out infinite;
+    opacity: 0;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.8); }
+    50%       { opacity: var(--o); transform: scale(1.2); }
+}
+
+/* ---- Səhnə: ay, buludlar, bənövşələr ---- */
+:root {
+    --moon-size: clamp(84px, 11vw, 150px);
+    --moon-top: 9vh;
+    --moon-right: clamp(24px, 5vw, 90px);
+    --meadow-h: clamp(120px, 24vh, 210px);
+}
+
+#sky, #meadow {
+    position: fixed;
+    left: 0; right: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#sky { top: 0; bottom: 0; z-index: 0; }
+
+.moon, .moon-halo {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.moon {
+    top: var(--moon-top);
+    right: var(--moon-right);
+    width: var(--moon-size);
+    height: var(--moon-size);
+    background:
+        radial-gradient(circle at 34% 30%, rgba(150,142,130,.55) 0 7%, transparent 15%),
+        radial-gradient(circle at 52% 24%, rgba(150,142,130,.4) 0 6%, transparent 13%),
+        radial-gradient(circle at 28% 52%, rgba(150,142,130,.45) 0 9%, transparent 19%),
+        radial-gradient(circle at 64% 44%, rgba(150,142,130,.35) 0 8%, transparent 17%),
+        radial-gradient(circle at 47% 78%, rgba(255,255,255,.7) 0 2%, transparent 9%),
+        radial-gradient(circle at 70% 66%, rgba(150,142,130,.25) 0 5%, transparent 11%),
+        radial-gradient(circle at 42% 40%, #fffaf0 0%, #f3e9d3 55%, #cdbf9f 100%);
+    box-shadow: 0 0 40px 8px rgba(255,240,205,.45), 0 0 130px 40px rgba(214,200,180,.2);
+}
+
+/* Buludların üstünə düşən ay işığı */
+.moon-halo {
+    --halo: calc(var(--moon-size) * 5);
+    top: calc(var(--moon-top) + var(--moon-size) / 2 - var(--halo) / 2);
+    right: calc(var(--moon-right) + var(--moon-size) / 2 - var(--halo) / 2);
+    width: var(--halo);
+    height: var(--halo);
+    background: radial-gradient(circle, rgba(236,220,190,.26) 0%, rgba(190,180,200,.11) 30%, transparent 68%);
+}
+
+.cloud-layer {
+    position: absolute;
+    left: 0;
+    width: calc(100% + var(--tile));
+    background-repeat: repeat-x;
+    background-size: var(--tile) 100%;
+    animation: cloud-drift var(--time) linear infinite;
+    will-change: transform;
+}
+
+.cloud-far  { --tile: 2300px; --time: 210s; top: -6vh; height: 62vh; opacity: .75; }
+.cloud-near { --tile: 1700px; --time: 95s;  top: -10vh; height: 58vh; }
+
+@keyframes cloud-drift {
+    from { transform: translate3d(calc(-1 * var(--tile)), 0, 0); }
+    to   { transform: translate3d(0, 0, 0); }
+}
+
+/* Mətn rahat oxunsun deyə onun arxasını tündləşdirir */
+.text-scrim {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 1080px;
+    transform: translateX(-50%);
+    background: linear-gradient(to right, transparent, rgba(9,9,18,.78) 16%, rgba(9,9,18,.78) 84%, transparent);
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+body.entered .text-scrim { opacity: 1; }
+
+/* Aylinin yarımşəffaf şəkli (--aylin-opacity: 0 görünməz, 1 tam görünən) */
+.aylin {
+    --aylin-opacity: .38;
+    position: absolute;
+    left: calc(25vw - 205px - 30vh); /* üz sol boşluğun ortasına düşür */
+    bottom: 4vh;
+    height: 75vh;
+    aspect-ratio: 3 / 4;
+    background: url('../images/aylin.jpeg') center / cover no-repeat;
+    opacity: var(--aylin-opacity);
+    filter: saturate(.6) brightness(.9);
+    -webkit-mask-image: radial-gradient(ellipse 46% 56% at 50% 44%, #000 35%, transparent 100%);
+    mask-image: radial-gradient(ellipse 46% 56% at 50% 44%, #000 35%, transparent 100%);
+}
+
+/* Əlinin yarımşəffaf şəkli — sağda, ayın altında */
+.ali {
+    --ali-opacity: .42;
+    position: absolute;
+    right: calc(25vw - 205px - 28vh);
+    bottom: 9vh;
+    height: 75vh;
+    aspect-ratio: 3 / 4;
+    background: url('../images/ali.png') center / cover no-repeat;
+    opacity: var(--ali-opacity);
+    filter: saturate(.5) brightness(1.05);
+    -webkit-mask-image: radial-gradient(ellipse 48% 44% at 50% 60%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 48% 44% at 50% 60%, #000 40%, transparent 100%);
+}
+
+/* Dar ekranda şəkil mətnin arxasına düşür — ona görə daha solğundur */
+@media (max-width: 1150px) {
+    .aylin {
+        --aylin-opacity: .3;
+        left: -4vw;
+        height: min(48vh, 100vw);
+        bottom: 47vh;
+    }
+
+    .ali {
+        --ali-opacity: .3;
+        right: -4vw;
+        height: min(48vh, 100vw);
+        bottom: 13vh;
+    }
+}
+
+#meadow {
+    bottom: 0;
+    height: var(--meadow-h);
+    z-index: 2;
+    background: linear-gradient(to top, #070a10 0%, rgba(8,11,17,.94) 38%, rgba(9,10,18,.6) 72%, transparent 100%);
+}
+
+.violet {
+    position: absolute;
+    bottom: -6px;
+    width: calc(var(--h) * .7);
+    height: var(--h);
+    margin-left: calc(var(--h) * -.35);
+    overflow: visible;
+    transform-origin: 50% 100%;
+    animation: wind-sway 7s ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+.violet .head {
+    transform-origin: 92px 48px;
+    animation: head-nod 3.5s ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+/* Külək: əsinti gəlir, əyir, titrədir, buraxır */
+@keyframes wind-sway {
+    0%, 100% { transform: rotate(-2deg); }
+    18%      { transform: rotate(9deg); }
+    28%      { transform: rotate(6deg); }
+    40%      { transform: rotate(12deg); }
+    58%      { transform: rotate(2deg); }
+    72%      { transform: rotate(5deg); }
+    86%      { transform: rotate(-3deg); }
+}
+
+@keyframes head-nod {
+    0%, 100% { transform: rotate(-6deg); }
+    50%      { transform: rotate(9deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cloud-layer, .violet, .violet .head { animation-play-state: paused; }
+}
+
+@media (max-width: 600px) {
+    .text-scrim { background: rgba(9,9,18,.68); }
+}

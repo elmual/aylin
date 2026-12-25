@@ -1,0 +1,139 @@
+/* ---- Reading progress bar ---- */
+#progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(to right, var(--gold), var(--gold-light));
+    z-index: 999;
+    transition: width 0.2s;
+}
+
+/* ---- Main page ---- */
+#main {
+    position: relative;
+    z-index: 1;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 5rem 2rem calc(var(--meadow-h) + 4rem);
+    opacity: 0;
+    transition: opacity 1.2s ease 0.4s;
+}
+
+#main.visible { opacity: 1; }
+
+.story-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.story-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    opacity: 0.7;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+}
+
+#storyTitle {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold-light);
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+}
+
+#storyAuthor {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+}
+
+.header-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.header-ornament::before,
+.header-ornament::after {
+    content: '';
+    flex: 1;
+    max-width: 120px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+    opacity: 0.4;
+}
+
+.header-ornament::after {
+    background: linear-gradient(to left, transparent, var(--gold));
+}
+
+.ornament-diamond {
+    color: var(--gold);
+    font-size: 0.6rem;
+    opacity: 0.6;
+}
+
+/* ---- Story text ---- */
+#storyContent {
+    font-size: 1.15rem;
+    line-height: 1.95;
+    color: var(--text);
+}
+
+#storyContent p {
+    margin-bottom: 1.6rem;
+    text-indent: 2.2em;
+    text-align: justify;
+    hyphens: auto;
+}
+
+#storyContent p:first-child::first-letter {
+    font-size: 3.8em;
+    float: left;
+    line-height: 0.8;
+    margin: 0.08em 0.12em 0 0;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.chapter-title {
+    margin: 2.5rem 0 1rem;
+    color: var(--gold);
+    font-size: 1.2rem;
+    letter-spacing: .1em;
+    text-align: center;
+}
+
+.chapter-title:first-of-type { margin-top: 2rem; }
+
+/* Əvvəldəki epiqraf və sondakı müraciət */
+.epigraph,
+.closing {
+    color: var(--text-muted);
+    font-style: italic;
+    text-align: center;
+}
+
+.epigraph { margin-bottom: 2.5rem; line-height: 2.2; }
+.closing  { margin-top: 3rem; line-height: 2.4; }
+.closing strong { color: var(--gold); }
+
+/* ---- Bottom fade ---- */
+#main::after {
+    content: '';
+    display: block;
+    margin-top: 4rem;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,169,110,0.3), transparent);
+}
+
+@media (max-width: 600px) {
+    #main { padding: 3rem 1.2rem calc(var(--meadow-h) + 5rem); }
+}
