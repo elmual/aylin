@@ -219,6 +219,8 @@ function playReading(attempt = 0) {
             position = null;
             clearHighlight();
             setReading(false);
+            // Dinləyən oxucunu final səhnəsinə apar
+            document.getElementById('finale').scrollIntoView({ behavior: 'smooth' });
             return;
         }
         const chunk = chunks[index];

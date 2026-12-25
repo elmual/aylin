@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="css/story.css">
     <link rel="stylesheet" href="css/controls.css">
     <link rel="stylesheet" href="css/toc.css">
+    <link rel="stylesheet" href="css/finale.css">
 </head>
 <body>
 
@@ -1550,6 +1551,8 @@
             <p>— Mən də Aylin…</p>
         </section>
 
+        <hr class="epilogue-line">
+
         <section class="chapter" id="epiloq">
             <h2 class="chapter-title">Epiloq</h2>
 
@@ -1569,6 +1572,30 @@
 
     </div>
 </div>
+
+<!-- Final: obrazlar (css/finale.css, js/finale.js) -->
+<section id="finale" aria-label="Povestin obrazları">
+    <figure class="finale-face" style="--i:0">
+        <img src="images/sona.jpeg" alt="" loading="lazy">
+        <figcaption>Sona xala</figcaption>
+    </figure>
+    <figure class="finale-face" style="--i:1">
+        <img src="images/zernigar.jpeg" alt="" loading="lazy">
+        <figcaption>Zərnigar nənə</figcaption>
+    </figure>
+    <figure class="finale-face" style="--i:2">
+        <img src="images/nergiz.jpeg" alt="" loading="lazy">
+        <figcaption>Nərgiz</figcaption>
+    </figure>
+    <figure class="finale-face" style="--i:3">
+        <img src="images/ali.png" alt="" loading="lazy">
+        <figcaption>Əli</figcaption>
+    </figure>
+    <figure class="finale-face finale-last" style="--i:4">
+        <img src="images/aylin.jpeg" alt="" loading="lazy">
+        <figcaption>Aylin</figcaption>
+    </figure>
+</section>
 
 <!-- Mündəricat (siyahını js/toc.js doldurur) -->
 <button id="tocBtn" type="button" aria-haspopup="dialog">☰ Fəsillər</button>
@@ -1598,6 +1625,7 @@
 <script src="js/scene.js"></script>
 <script src="js/speech.js"></script>
 <script src="js/toc.js"></script>
+<script src="js/finale.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

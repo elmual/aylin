@@ -1,0 +1,83 @@
+/* ---- Epiloqdan qabaqkı xətt ---- */
+.epilogue-line {
+    width: min(420px, 70%);
+    height: 1px;
+    margin: 5rem auto 0;
+    border: 0;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0.7;
+}
+
+/* ---- Final: obrazlar növbə ilə yanıb-sönür (js/finale.js başladır) ---- */
+#finale {
+    --step: 9s;  /* növbəti obraz bu qədər sonra gəlir */
+    --show: 10s; /* bir obrazın yanması, qalması və sönməsi */
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+}
+
+.finale-face {
+    position: absolute;
+    top: 7vh;
+    left: 50%;
+    width: min(86vw, calc((100vh - var(--meadow-h) - 14vh) * .75));
+    transform: translateX(-50%);
+    text-align: center;
+    opacity: 0;
+}
+
+.finale-face img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    filter: saturate(.75) brightness(.95);
+    -webkit-mask-image: radial-gradient(ellipse 50% 49% at 50% 49%, #000 50%, transparent 100%);
+    mask-image: radial-gradient(ellipse 50% 49% at 50% 49%, #000 50%, transparent 100%);
+}
+
+.finale-face figcaption {
+    margin-top: 0.4rem;
+    color: var(--gold-light);
+    font-size: 1.25rem;
+    font-style: italic;
+    letter-spacing: 0.08em;
+}
+
+body.entered #finale.playing .finale-face {
+    animation: finale-fade var(--show) ease-in-out calc(1s + var(--i) * var(--step)) both;
+}
+
+body.entered #finale.playing .finale-face img {
+    animation: finale-zoom calc(var(--show) + 2s) linear calc(1s + var(--i) * var(--step)) both;
+}
+
+/* Aylin axırıncıdır: daha yavaş yanır və sönmür */
+body.entered #finale.playing .finale-last { animation-name: finale-stay; }
+body.entered #finale.playing .finale-last img { animation-duration: 24s; animation-timing-function: ease-out; }
+
+@keyframes finale-fade {
+    0%, 100% { opacity: 0; }
+    35%, 65% { opacity: 1; }
+}
+
+@keyframes finale-stay {
+    from { opacity: 0; }
+    50%, to { opacity: 1; }
+}
+
+@keyframes finale-zoom {
+    from { transform: scale(1); }
+    to   { transform: scale(1.07); }
+}
+
+/* Final zamanı arxadakı solğun şəkillər çəkilir */
+.aylin, .ali { transition: opacity 2s ease; }
+body.finale-on .aylin, body.finale-on .ali { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    body.entered #finale.playing .finale-face img { animation: none; }
+}
