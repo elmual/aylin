@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="glow">
+      <stop offset=".5" stop-color="#e8c97e" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#e8c97e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#14122a"/>
+  <circle cx="32" cy="29" r="31" fill="url(#glow)"/>
+  <path d="M39 8A22 22 0 1 0 54 37A18 18 0 0 1 39 8Z" fill="#f3d58a"/>
+  <path d="M22 56a7 7 0 0 1 0-14a10 10 0 0 1 19-3a8.500 8.500 0 0 1 9 17Z" fill="#8d86b8"/>
+</svg>
