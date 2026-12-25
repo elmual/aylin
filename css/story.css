@@ -155,9 +155,26 @@
 
 ::highlight(reading-word) {
     color: #fff3cf;
-    background-color: rgba(201,169,110,0.22);
-    text-shadow: 0 0 10px var(--gold-light, #e8c97e), 0 0 24px var(--gold, #c9a96e);
+    text-shadow: 0 0 12px rgba(232,201,126,0.7);
 }
+
+/* Sözün arxasındakı işıq: kənarsız, box-shadow ilə yayılır */
+.word-glow {
+    position: absolute;
+    z-index: -1;
+    height: 0.5rem;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: rgba(232,201,126,0.22);
+    box-shadow:
+        0 0 14px 8px rgba(232,201,126,0.22),
+        0 0 36px 14px rgba(201,169,110,0.2),
+        0 0 70px 24px rgba(201,169,110,0.1);
+    pointer-events: none;
+    animation: word-glow-in 0.25s ease-out;
+}
+
+@keyframes word-glow-in { from { opacity: 0.35; } }
 
 /* ---- Bottom fade ---- */
 #main::after {

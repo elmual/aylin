@@ -39,10 +39,10 @@ function showVoiceMsg(message) {
 
 function setReading(on) {
     isReading = on;
-    if (!on) clearHighlight();
     updateMusicVolume();
+    document.getElementById('readBtn').textContent = position ? '▶ Davam et' : '🔊 Dinlə';
     document.getElementById('readBtn').style.display = on ? 'none' : 'flex';
-    document.getElementById('stopBtn').style.display = on ? 'flex' : 'none';
+    document.getElementById('pauseBtn').style.display = on ? 'flex' : 'none';
 }
 
 // Chrome uzun mətni bir dəfəyə oxuya bilmir — abzası cümlələrə görə hissələrə böl.
@@ -110,6 +110,8 @@ function highlight(name, range, priority) {
 }
 
 function clearHighlight() {
+    glowRange = null;
+    drawGlow();
     if (!canHighlight) return;
     CSS.highlights.delete('reading-chunk');
     CSS.highlights.delete('reading-word');
@@ -125,18 +127,45 @@ function followRange(range) {
     window.scrollBy({ top: top - innerHeight * 0.35, behavior: calm ? 'auto' : 'smooth' });
 }
 
-function showChunk({ block, words }) {
-    if (canHighlight) CSS.highlights.delete('reading-word');
-    highlight('reading-chunk', textRange(block, words[0].start, words.at(-1).end), 0);
-    followRange(textRange(block, words[0].start, words[0].end));
+// ::highlight box-shadow dəstəkləmir, ona görə işıq sözün arxasında ayrıca
+// elementdir. Sətirdən-sətrə keçən söz üçün hər sətirdə biri olur.
+let glowRange = null;
+
+function drawGlow() {
+    document.querySelectorAll('.word-glow').forEach(el => el.remove());
+    if (!glowRange) return;
+    const main   = document.getElementById('main');
+    const origin = main.getBoundingClientRect();
+    for (const rect of glowRange.getClientRects()) {
+        if (!rect.width) continue;
+        const glow = document.createElement('div');
+        glow.className = 'word-glow';
+        glow.setAttribute('aria-hidden', 'true');
+        glow.style.left   = rect.left - origin.left + 'px';
+        glow.style.top    = rect.top + rect.height / 2 - origin.top + 'px';
+        glow.style.width  = rect.width + 'px';
+        main.append(glow);
+    }
 }
 
-function showWord({ block, words }, charIndex) {
-    const word = words.findLast(w => w.at <= charIndex);
-    if (!word) return;
-    const range = textRange(block, word.start, word.end);
-    highlight('reading-word', range, 1);
-    followRange(range);
+window.addEventListener('resize', drawGlow);
+
+function showChunk({ block, words }, from) {
+    const next = words.find(w => w.at >= from);
+    if (from === 0) {
+        if (canHighlight) CSS.highlights.delete('reading-word');
+        glowRange = null;
+        drawGlow();
+    }
+    highlight('reading-chunk', textRange(block, words[0].start, words.at(-1).end), 0);
+    followRange(textRange(block, next.start, next.end));
+}
+
+function showWord(block, word) {
+    glowRange = textRange(block, word.start, word.end);
+    highlight('reading-word', glowRange, 1);
+    drawGlow();
+    followRange(glowRange);
 }
 
 for (const type of ['wheel', 'touchmove']) {
@@ -148,12 +177,27 @@ window.addEventListener('keydown', event => {
     }
 });
 
-function readStory(chapterId = null, attempt = 0) {
+// Qalınan yer: { chunks, index, from } — from hissənin daxilində sözün yeridir
+let position = null;
+
+function readStory(chapterId = null) {
+    position = { chunks: storyChunks(chapterId), index: 0, from: 0 };
+    playReading();
+}
+
+// "Dinlə / Davam et": pauzadan sonra qaldığı sözdən, əks halda başdan oxuyur
+function resumeReading() {
+    if (position) playReading();
+    else readStory();
+}
+
+function playReading(attempt = 0) {
+    const id = ++readId;
     const voices = getStoryVoices();
     if (!voices.length) {
         // Chrome səsləri gec yükləyə bilər — qısa müddət gözlə
         if (hasTTS && speechSynthesis.getVoices().length === 0 && attempt < 10) {
-            setTimeout(() => readStory(chapterId, attempt + 1), 300);
+            setTimeout(() => { if (id === readId) playReading(attempt + 1); }, 300);
             return;
         }
         showVoiceMsg('Bu brauzerdə Azərbaycan və ya Türk səsi tapılmadı. Povesti dinləmək üçün səhifəni Microsoft Edge ilə açın.');
@@ -163,38 +207,54 @@ function readStory(chapterId = null, attempt = 0) {
     fillVoices();
     const selected = document.getElementById('voiceSelect').value;
     const voice    = voices.find(v => v.voiceURI === selected) || voices[0];
-    const chunks   = storyChunks(chapterId);
 
-    const id = ++readId;
     speechSynthesis.cancel();
     setReading(true);
     userScrolledAt = autoScrolledAt = -Infinity;
 
-    const speakNext = i => {
+    const speakNext = () => {
         if (id !== readId) return;
-        if (i >= chunks.length) { setReading(false); return; }
-        const utt = new SpeechSynthesisUtterance(chunks[i].text);
+        const { chunks, index, from } = position;
+        if (index >= chunks.length) {
+            position = null;
+            clearHighlight();
+            setReading(false);
+            return;
+        }
+        const chunk = chunks[index];
+        const utt = new SpeechSynthesisUtterance(chunk.text.slice(from));
         utt.voice = voice;
         utt.lang  = voice.lang;
         utt.rate  = 0.88;
         // Bəzi səslər söz hadisəsi göndərmir — onda yalnız cümlə işıqlı qalır
         utt.onboundary = event => {
-            if (id === readId && event.name !== 'sentence') showWord(chunks[i], event.charIndex);
+            if (id !== readId || event.name === 'sentence') return;
+            const word = chunk.words.findLast(w => w.at <= from + event.charIndex);
+            if (!word) return;
+            position.from = word.at;
+            showWord(chunk.block, word);
         };
-        utt.onend = () => speakNext(i + 1);
+        utt.onend = () => {
+            if (id !== readId) return;
+            position.index++;
+            position.from = 0;
+            speakNext();
+        };
         utt.onerror = () => {
             if (id !== readId) return;
             setReading(false);
             showVoiceMsg('Səsləndirmə alınmadı. Başqa səs seçin və ya yenidən cəhd edin.');
         };
         window.currentUtterance = utt; // Chrome obyekti yaddaşdan silməsin
-        showChunk(chunks[i]);
+        showChunk(chunk, from);
         speechSynthesis.speak(utt);
     };
-    speakNext(0);
+    speakNext();
 }
 
-function stopReading() {
+// speechSynthesis.pause() onlayn səslərdə etibarlı deyil: oxunu kəsib yerini
+// saxlayırıq. Söz işıqlı qalır ki, harada dayandığı görünsün.
+function pauseReading() {
     readId++;
     if (hasTTS) speechSynthesis.cancel();
     setReading(false);

@@ -107,14 +107,14 @@
     transform: translateY(-2px);
 }
 
-.btn-stop {
+.btn-pause {
     background: rgba(180,70,70,0.12);
     border-color: rgba(180,70,70,0.4);
     color: #c87878;
     display: none;
 }
 
-.btn-stop:hover {
+.btn-pause:hover {
     background: rgba(180,70,70,0.25);
     transform: translateY(-2px);
 }

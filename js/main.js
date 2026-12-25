@@ -25,11 +25,11 @@ window.addEventListener('scroll', () => {
 fillVoices();
 if (hasTTS) {
     speechSynthesis.onvoiceschanged = fillVoices;
-    window.addEventListener('pagehide', stopReading);
+    window.addEventListener('pagehide', pauseReading);
 }
 
 // ---- Düymələr ----
 document.getElementById('enterBtn').addEventListener('click', enterSite);
 document.getElementById('musicStatus').addEventListener('click', toggleMusic);
-document.getElementById('readBtn').addEventListener('click', () => readStory());
-document.getElementById('stopBtn').addEventListener('click', stopReading);
+document.getElementById('readBtn').addEventListener('click', resumeReading);
+document.getElementById('pauseBtn').addEventListener('click', pauseReading);
