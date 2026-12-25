@@ -75,8 +75,7 @@ body.entered #finale.playing .finale-last img { animation-duration: 24s; animati
 }
 
 /* Final zamanı arxadakı solğun şəkillər çəkilir */
-.aylin, .ali { transition: opacity 2s ease; }
-body.finale-on .aylin, body.finale-on .ali { opacity: 0; }
+body.finale-on .cast { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
     body.entered #finale.playing .finale-face img { animation: none; }

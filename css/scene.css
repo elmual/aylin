@@ -100,6 +100,134 @@
 
 body.entered .text-scrim { opacity: 1; }
 
+/* Yan şəkillər: oxunan hissənin obrazları (js/cast.js seçir) */
+.cast {
+    position: absolute;
+    height: 75vh;
+    aspect-ratio: 3 / 4;
+    transition: opacity 2s ease;
+}
+
+.cast-left  { left:  calc(25vw - 205px - 30vh); bottom: 4vh; } /* üz sol boşluğun ortasına düşür */
+.cast-right { right: calc(25vw - 205px - 28vh); bottom: 9vh; }
+
+/* --face-opacity: 0 görünməz, 1 tam görünən */
+.cast-face {
+    --face-opacity: .38;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.6s ease;
+    filter: saturate(.6) brightness(.9);
+    -webkit-mask-image: radial-gradient(ellipse 46% 43% at 50% 43%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 46% 43% at 50% 43%, #000 30%, transparent 100%);
+}
+
+.cast-face.on { opacity: var(--face-opacity); }
+
+.face-aylin {
+    -webkit-mask-image: radial-gradient(ellipse 46% 56% at 50% 44%, #000 35%, transparent 100%);
+    mask-image: radial-gradient(ellipse 46% 56% at 50% 44%, #000 35%, transparent 100%);
+}
+
+.face-ali {
+    --face-opacity: .42;
+    filter: saturate(.5) brightness(1.05);
+    -webkit-mask-image: radial-gradient(ellipse 48% 44% at 50% 60%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 48% 44% at 50% 60%, #000 40%, transparent 100%);
+}
+
+/* Dar ekranda şəkil mətnin arxasına düşür — ona görə daha solğundur */
+@media (max-width: 1150px) {
+    .cast-left {
+        left: 50%;
+        top: 5vh;
+        bottom: auto;
+        height: 62vh;
+        transform: translateX(-51%); /* üz tam ortaya düşür */
+    }
+
+    .cast-face { --face-opacity: .3; }
+
+    /* Mobil variantda yalnız sol tərəfin obrazı görünür */
+    .cast-right { display: none; }
+}
+
+#meadow {
+    position: fixed;
+    left: 0; right: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#sky { top: 0; bottom: 0; z-index: 0; }
+
+.moon, .moon-halo {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.moon {
+    top: var(--moon-top);
+    right: var(--moon-right);
+    width: var(--moon-size);
+    height: var(--moon-size);
+    background:
+        radial-gradient(circle at 34% 30%, rgba(150,142,130,.55) 0 7%, transparent 15%),
+        radial-gradient(circle at 52% 24%, rgba(150,142,130,.4) 0 6%, transparent 13%),
+        radial-gradient(circle at 28% 52%, rgba(150,142,130,.45) 0 9%, transparent 19%),
+        radial-gradient(circle at 64% 44%, rgba(150,142,130,.35) 0 8%, transparent 17%),
+        radial-gradient(circle at 47% 78%, rgba(255,255,255,.7) 0 2%, transparent 9%),
+        radial-gradient(circle at 70% 66%, rgba(150,142,130,.25) 0 5%, transparent 11%),
+        radial-gradient(circle at 42% 40%, #fffaf0 0%, #f3e9d3 55%, #cdbf9f 100%);
+    box-shadow: 0 0 40px 8px rgba(255,240,205,.45), 0 0 130px 40px rgba(214,200,180,.2);
+}
+
+/* Buludların üstünə düşən ay işığı */
+.moon-halo {
+    --halo: calc(var(--moon-size) * 5);
+    top: calc(var(--moon-top) + var(--moon-size) / 2 - var(--halo) / 2);
+    right: calc(var(--moon-right) + var(--moon-size) / 2 - var(--halo) / 2);
+    width: var(--halo);
+    height: var(--halo);
+    background: radial-gradient(circle, rgba(236,220,190,.26) 0%, rgba(190,180,200,.11) 30%, transparent 68%);
+}
+
+.cloud-layer {
+    position: absolute;
+    left: 0;
+    width: calc(100% + var(--tile));
+    background-repeat: repeat-x;
+    background-size: var(--tile) 100%;
+    animation: cloud-drift var(--time) linear infinite;
+    will-change: transform;
+}
+
+.cloud-far  { --tile: 2300px; --time: 210s; top: -6vh; height: 62vh; opacity: .75; }
+.cloud-near { --tile: 1700px; --time: 95s;  top: -10vh; height: 58vh; }
+
+@keyframes cloud-drift {
+    from { transform: translate3d(calc(-1 * var(--tile)), 0, 0); }
+    to   { transform: translate3d(0, 0, 0); }
+}
+
+/* Mətn rahat oxunsun deyə onun arxasını tündləşdirir */
+.text-scrim {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 1080px;
+    transform: translateX(-50%);
+    background: linear-gradient(to right, transparent, rgba(9,9,18,.78) 16%, rgba(9,9,18,.78) 84%, transparent);
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+body.entered .text-scrim { opacity: 1; }
+
 /* Aylinin yarımşəffaf şəkli (--aylin-opacity: 0 görünməz, 1 tam görünən) */
 .aylin {
     --aylin-opacity: .38;
