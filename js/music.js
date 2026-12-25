@@ -8,6 +8,18 @@ var MUSIC_VOLUME = 35;
 var MUSIC_VOLUME_READING = 8;
 var isReading = false;
 
+// Videonun əvvəlində ~4,5 san, sonunda ~8 san səssizlik var (saniyə ilə ölçülüb).
+// Son not sönən kimi birinci nota qayıdırıq ki, təkrarlar arasında boşluq olmasın.
+var MUSIC_START = 4.5;
+var MUSIC_END = 658.5;
+
+function skipSilence() {
+    if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING &&
+        ytPlayer.getCurrentTime() >= MUSIC_END) {
+        ytPlayer.seekTo(MUSIC_START, true);
+    }
+}
+
 function updateMusicVolume() {
     if (ytReady) ytPlayer.setVolume(isReading ? MUSIC_VOLUME_READING : MUSIC_VOLUME);
 }
@@ -23,6 +35,7 @@ function onYouTubeIframeAPIReady() {
         videoId: 'LkY6aTw6eWg',
         playerVars: {
             autoplay: 0,
+            start: Math.floor(MUSIC_START),
             loop: 1,
             playlist: 'LkY6aTw6eWg',
             controls: 0,
@@ -34,6 +47,7 @@ function onYouTubeIframeAPIReady() {
             onReady: function () {
                 ytReady = true;
                 updateMusicVolume();
+                setInterval(skipSilence, 250);
                 if (pendingPlay) ytPlayer.playVideo();
             }
         }
