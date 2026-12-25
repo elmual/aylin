@@ -150,6 +150,15 @@
 .closing  { margin-top: 3rem; line-height: 2.4; }
 .closing strong { color: var(--gold); }
 
+/* ---- Səsləndirmə: oxunan cümlə və söz (js/speech.js) ---- */
+::highlight(reading-chunk) { color: #f3ead8; }
+
+::highlight(reading-word) {
+    color: #fff3cf;
+    background-color: rgba(201,169,110,0.22);
+    text-shadow: 0 0 10px var(--gold-light, #e8c97e), 0 0 24px var(--gold, #c9a96e);
+}
+
 /* ---- Bottom fade ---- */
 #main::after {
     content: '';
